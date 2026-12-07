@@ -2,7 +2,7 @@ import { EXAM_MENU } from "@/exams/menu";
 
 const GRAIN_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E")`;
 
-interface Entry { href: string; no: string; seal: string; title: string; desc: string; tags: readonly string[]; external?: boolean }
+interface Entry { href: string; no: string; seal: string; title: string; usage?: string; desc: string; tags: readonly string[]; external?: boolean }
 
 // 成績單依學制分組；五力指標為國中（六升七銜接課程）
 const GROUPS: { label: string; en: string; entries: Entry[] }[] = [
@@ -10,12 +10,12 @@ const GROUPS: { label: string; en: string; entries: Entry[] }[] = [
     label: "國中", en: "JUNIOR HIGH",
     entries: [
       { href: "/report", no: "02", seal: "五", title: "五力指標成績單", desc: "六升七銜接・五週週測・五力雷達圖", tags: ["六升七", "國英數自"] },
-      ...EXAM_MENU.filter(m => m.level === "國中").map(m => ({ href: `/exam/${m.id}`, no: m.no, seal: m.seal, title: m.title, desc: m.desc.join("・"), tags: m.tags })),
+      ...EXAM_MENU.filter(m => m.level === "國中").map(m => ({ href: `/exam/${m.id}`, no: m.no, seal: m.seal, title: m.title, usage: m.usage, desc: m.desc.join("・"), tags: m.tags })),
     ],
   },
   {
     label: "國小", en: "ELEMENTARY",
-    entries: EXAM_MENU.filter(m => m.level === "國小").map(m => ({ href: `/exam/${m.id}`, no: m.no, seal: m.seal, title: m.title, desc: m.desc.join("・"), tags: m.tags })),
+    entries: EXAM_MENU.filter(m => m.level === "國小").map(m => ({ href: `/exam/${m.id}`, no: m.no, seal: m.seal, title: m.title, usage: m.usage, desc: m.desc.join("・"), tags: m.tags })),
   },
 ];
 
@@ -37,6 +37,7 @@ function Row({ e }: { e: Entry }) {
       <Seal char={e.seal} />
       <span className="pt-body">
         <span className="pt-title serif">{e.title}</span>
+        {e.usage && <span className="pt-usage"><span className="pt-usage-label">用途</span>{e.usage}</span>}
         <span className="pt-desc">{e.desc}</span>
         <span className="pt-tags">{e.tags.map(t => <span key={t} className="pt-tag mono">{t}</span>)}</span>
       </span>
@@ -70,6 +71,8 @@ const CSS = `
 .pt-no { font-size:11px; color:#9a917c; letter-spacing:.08em; }
 .pt-body { display:flex; flex-direction:column; min-width:0; }
 .pt-title { font-weight:700; font-size:18px; color:#23201a; letter-spacing:.04em; line-height:1.3; }
+.pt-usage { display:flex; align-items:baseline; gap:8px; margin-top:5px; font-size:13px; font-weight:600; color:#b0402c; line-height:1.5; }
+.pt-usage-label { flex-shrink:0; font-size:10px; font-weight:400; letter-spacing:.12em; color:#f2ecdd; background:#b0402c; padding:1px 6px; }
 .pt-desc { font-size:12.5px; color:#6e685a; margin-top:4px; line-height:1.6; }
 .pt-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
 .pt-tag { font-size:10px; letter-spacing:.06em; color:#6e685a; border:1px solid #cdc3ad; padding:1px 7px; }
