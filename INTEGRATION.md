@@ -8,9 +8,9 @@
 |---|---|---|---|
 | SYSTEM·02 五力指標成績單 | `/report` | FIVE（原封不動） | `src/data/*.json` |
 | SYSTEM·03 國中模考成績單 | `/exam/junior-mock` | czpeanut/test-output-sys.（`quizData.js` + `script.js`） | `src/exams/junior-mock/data.json`（由 `allGradeData` 原樣轉出） |
-| SYSTEM·04 國小學力檢測成績單 | `/exam/elementary` | czpeanut/Transcript-Export-System（`src/data.ts` + `App.tsx`） | `src/exams/elementary/data.ts`（原檔複製） |
-| SYSTEM·05 國小學科能力檢測成績單 | `/exam/elementary-basic` | 三份 Excel 活頁簿（資料區 + 各補習班成績單分頁） | `src/exams/elementary-basic/data.json`（由 Excel 公式自動解析） |
-| SYSTEM·06 學築盃學力競賽成績單 | `/exam/xuezhu-cup` | 行政端新版網頁系統（quizData.js + script.js + style.css） | `src/exams/xuezhu-cup/data.json`、`comments.json`（評語矩陣） |
+| SYSTEM·04 學築盃學力競賽成績單 | `/exam/xuezhu-cup` | 行政端新版網頁系統（quizData.js + script.js + style.css） | `src/exams/xuezhu-cup/data.json`、`comments.json`（評語矩陣） |
+| SYSTEM·05 國小學力檢測成績單 | `/exam/elementary` | czpeanut/Transcript-Export-System（`src/data.ts` + `App.tsx`） | `src/exams/elementary/data.ts`（原檔複製） |
+| SYSTEM·06 國小學科能力檢測成績單 | `/exam/elementary-basic` | 三份 Excel 活頁簿（資料區 + 各補習班成績單分頁） | `src/exams/elementary-basic/data.json`（由 Excel 公式自動解析） |
 
 原則：
 - FIVE 既有程式（`/report`、`/api/report/*`、`src/components`、`src/lib`、`src/data`、`report_*` 資料表）**完全未修改**，只在首頁 `src/app/page.tsx` 加入三張入口卡片。
