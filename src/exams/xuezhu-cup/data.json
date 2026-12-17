@@ -1,0 +1,1763 @@
+{
+ "2026學築盃學力競賽(小五)": {
+  "gradeBands": {
+   "國語": {
+    "mode": "score",
+    "thresholds": {
+     "A++": 94,
+     "A+": 90,
+     "A": 84,
+     "B++": 75,
+     "B+": 65,
+     "B": 43
+    }
+   },
+   "英語": {
+    "mode": "score",
+    "thresholds": {
+     "A++": 95,
+     "A+": 91,
+     "A": 86,
+     "B++": 76,
+     "B+": 65,
+     "B": 45
+    }
+   },
+   "數學": {
+    "mode": "score",
+    "thresholds": {
+     "A++": 92,
+     "A+": 88,
+     "A": 80,
+     "B++": 68,
+     "B+": 56,
+     "B": 36
+    }
+   }
+  },
+  "國語": {
+   "showTotalScore": true,
+   "maxScore": 100,
+   "skills": [
+    "詞義推測",
+    "名言佳句理解",
+    "語句客觀與主觀辨析",
+    "關聯詞運用",
+    "古詩與節日習俗",
+    "反語修辭辨識",
+    "古詩賞析與推論",
+    "段落主旨理解",
+    "詞語結構辨識",
+    "詞語與情緒辨析",
+    "雙關修辭辨識",
+    "諺語理解與應用",
+    "譬喻修辭辨識",
+    "古詩景物與情感",
+    "傳統節日與習俗",
+    "成語應用",
+    "詞義辨析",
+    "閱讀理解與細節",
+    "閱讀理解與主旨",
+    "閱讀理解與推論",
+    "文言文理解",
+    "文言文詞義理解",
+    "文言文推論應用",
+    "字音辨識"
+   ],
+   "questions": [
+    {
+     "id": 1,
+     "correct": "C",
+     "skill": [
+      "詞義推測"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 2,
+     "correct": "A",
+     "skill": [
+      "名言佳句理解"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 3,
+     "correct": "D",
+     "skill": [
+      "語句客觀與主觀辨析"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 4,
+     "correct": "B",
+     "skill": [
+      "關聯詞運用"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 5,
+     "correct": "D",
+     "skill": [
+      "古詩與節日習俗"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 6,
+     "correct": "A",
+     "skill": [
+      "反語修辭辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 7,
+     "correct": "C",
+     "skill": [
+      "古詩賞析與推論"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 8,
+     "correct": "B",
+     "skill": [
+      "段落主旨理解"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 9,
+     "correct": "A",
+     "skill": [
+      "詞語結構辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 10,
+     "correct": "D",
+     "skill": [
+      "詞語與情緒辨析"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 11,
+     "correct": "C",
+     "skill": [
+      "雙關修辭辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 12,
+     "correct": "B",
+     "skill": [
+      "諺語理解與應用"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 13,
+     "correct": "D",
+     "skill": [
+      "譬喻修辭辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 14,
+     "correct": "A",
+     "skill": [
+      "古詩景物與情感"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 15,
+     "correct": "B",
+     "skill": [
+      "傳統節日與習俗"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 16,
+     "correct": "C",
+     "skill": [
+      "成語應用"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 17,
+     "correct": "A",
+     "skill": [
+      "詞義辨析"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 18,
+     "correct": "D",
+     "skill": [
+      "段落主旨理解"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 19,
+     "correct": "B",
+     "skill": [
+      "古詩賞析與推論"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 20,
+     "correct": "B",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 21,
+     "correct": "D",
+     "skill": [
+      "閱讀理解與主旨"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 22,
+     "correct": "A",
+     "skill": [
+      "閱讀理解與推論"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 23,
+     "correct": "C",
+     "skill": [
+      "文言文理解"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 24,
+     "correct": "B",
+     "skill": [
+      "文言文詞義理解"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 25,
+     "correct": "A",
+     "skill": [
+      "文言文推論應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 26,
+     "correct": "C",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 27,
+     "correct": "B",
+     "skill": [
+      "閱讀理解與推論"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 28,
+     "correct": "D",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 29,
+     "correct": "D",
+     "skill": [
+      "字音辨識"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 30,
+     "correct": "A",
+     "skill": [
+      "閱讀理解與主旨"
+     ],
+     "weight": 4
+    }
+   ]
+  },
+  "英語": {
+   "showTotalScore": true,
+   "maxScore": 100,
+   "nonChoice": {
+    "label": "翻譯題得分 (0～6 題，參考會考佔總分 20%)",
+    "displayLabel": "翻譯題得分",
+    "min": 0,
+    "max": 6,
+    "step": 0.5,
+    "placeholder": "請輸入 0～6"
+   },
+   "weightedConfig": {
+    "choiceWeight": 80,
+    "nonChoiceWeight": 20,
+    "nonChoiceMax": 6
+   },
+   "skills": [
+    "字彙辨識",
+    "生活用語",
+    "be動詞與主詞一致",
+    "疑問句簡答",
+    "疑問詞與指示代名詞",
+    "指示代名詞單複數",
+    "疑問詞與be動詞",
+    "介系詞片語",
+    "助動詞can問答",
+    "疑問詞辨析",
+    "現在進行式",
+    "時間介系詞",
+    "There is/are句型",
+    "閱讀理解與細節",
+    "閱讀理解與推論",
+    "圖表判讀與時間",
+    "圖表判讀與推理",
+    "圖表判讀與條件",
+    "表格資訊判讀",
+    "對話閱讀理解"
+   ],
+   "questions": [
+    {
+     "id": 1,
+     "correct": "C",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 2,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 3,
+     "correct": "B",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 4,
+     "correct": "C",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 5,
+     "correct": "D",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 6,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 7,
+     "correct": "D",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 8,
+     "correct": "B",
+     "skill": [
+      "生活用語"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 9,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 10,
+     "correct": "B",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 11,
+     "correct": "C",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 12,
+     "correct": "C",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 13,
+     "correct": "B",
+     "skill": [
+      "be動詞與主詞一致"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 14,
+     "correct": "A",
+     "skill": [
+      "疑問句簡答"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 15,
+     "correct": "D",
+     "skill": [
+      "疑問詞與指示代名詞"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 16,
+     "correct": "C",
+     "skill": [
+      "指示代名詞單複數"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 17,
+     "correct": "C",
+     "skill": [
+      "疑問詞與be動詞"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 18,
+     "correct": "A",
+     "skill": [
+      "介系詞片語"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 19,
+     "correct": "B",
+     "skill": [
+      "助動詞can問答"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 20,
+     "correct": "B",
+     "skill": [
+      "疑問詞辨析"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 21,
+     "correct": "D",
+     "skill": [
+      "現在進行式"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 22,
+     "correct": "C",
+     "skill": [
+      "時間介系詞"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 23,
+     "correct": "B",
+     "skill": [
+      "There is/are句型"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 24,
+     "correct": "C",
+     "skill": [
+      "There is/are句型"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 25,
+     "correct": "C",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 26,
+     "correct": "B",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 27,
+     "correct": "A",
+     "skill": [
+      "閱讀理解與推論"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 28,
+     "correct": "C",
+     "skill": [
+      "圖表判讀與時間"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 29,
+     "correct": "B",
+     "skill": [
+      "圖表判讀與推理"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 30,
+     "correct": "C",
+     "skill": [
+      "圖表判讀與時間"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 31,
+     "correct": "A",
+     "skill": [
+      "圖表判讀與條件"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 32,
+     "correct": "B",
+     "skill": [
+      "圖表判讀與條件"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 33,
+     "correct": "A",
+     "skill": [
+      "圖表判讀與條件"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 34,
+     "correct": "D",
+     "skill": [
+      "表格資訊判讀"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 35,
+     "correct": "C",
+     "skill": [
+      "表格資訊判讀"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 36,
+     "correct": "B",
+     "skill": [
+      "表格資訊判讀"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 37,
+     "correct": "D",
+     "skill": [
+      "對話閱讀理解"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 38,
+     "correct": "A",
+     "skill": [
+      "對話閱讀理解"
+     ],
+     "weight": 5
+    }
+   ]
+  },
+  "數學": {
+   "inputMode": "fill",
+   "hasNonChoice": false,
+   "showTotalScore": true,
+   "maxScore": 100,
+   "skills": [
+    "小數與位值",
+    "整數四則與分配律",
+    "三角形內角和",
+    "四邊形性質",
+    "圓與扇形",
+    "多邊形面積",
+    "立體形體與展開圖",
+    "立體形體構成要素",
+    "異分母分數加減",
+    "小數加減與概數",
+    "最大公因數應用",
+    "整數四則應用",
+    "最小公倍數應用",
+    "多邊形內角和",
+    "複合圖形面積",
+    "整數四則與數感",
+    "因數與倍數",
+    "三角形三邊關係與周長",
+    "因數與倍數判別",
+    "公倍數與餘數問題"
+   ],
+   "questions": [
+    {
+     "id": 1,
+     "correct": "8",
+     "skill": [
+      "小數與位值"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 2,
+     "correct": "2600",
+     "skill": [
+      "整數四則與分配律"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 3,
+     "correct": "75",
+     "skill": [
+      "三角形內角和"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 4,
+     "correct": "21",
+     "skill": [
+      "四邊形性質"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 5,
+     "correct": "1/8",
+     "skill": [
+      "圓與扇形"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 6,
+     "correct": "60",
+     "skill": [
+      "多邊形面積"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 7,
+     "correct": "32",
+     "skill": [
+      "多邊形面積"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 8,
+     "correct": "5",
+     "skill": [
+      "立體形體與展開圖"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 9,
+     "correct": "20",
+     "skill": [
+      "立體形體構成要素"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 10,
+     "correct": "1 13/24",
+     "skill": [
+      "異分母分數加減"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 11,
+     "correct": "2.1",
+     "skill": [
+      "小數加減與概數"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 12,
+     "correct": "7",
+     "skill": [
+      "最大公因數應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 13,
+     "correct": "6",
+     "skill": [
+      "整數四則應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 14,
+     "correct": "19/24",
+     "skill": [
+      "異分母分數加減"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 15,
+     "correct": "3",
+     "skill": [
+      "最小公倍數應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 16,
+     "correct": "150",
+     "skill": [
+      "圓與扇形"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 17,
+     "correct": "540",
+     "skill": [
+      "多邊形內角和"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 18,
+     "correct": "8",
+     "skill": [
+      "立體形體構成要素"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 19,
+     "correct": "56",
+     "skill": [
+      "複合圖形面積"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 20,
+     "correct": "120",
+     "skill": [
+      "整數四則與數感"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 21,
+     "correct": "8",
+     "skill": [
+      "因數與倍數"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 22,
+     "correct": "27",
+     "skill": [
+      "三角形三邊關係與周長"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 23,
+     "correct": "8340",
+     "skill": [
+      "因數與倍數判別"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 24,
+     "correct": "91",
+     "skill": [
+      "公倍數與餘數問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 25,
+     "correct": "14",
+     "skill": [
+      "複合圖形面積"
+     ],
+     "weight": 4
+    }
+   ]
+  }
+ },
+ "2026學築盃學力競賽(小六)": {
+  "gradeBands": {
+   "國語": {
+    "mode": "score",
+    "thresholds": {
+     "A++": 94,
+     "A+": 90,
+     "A": 84,
+     "B++": 75,
+     "B+": 65,
+     "B": 43
+    }
+   },
+   "英語": {
+    "mode": "score",
+    "thresholds": {
+     "A++": 95,
+     "A+": 91,
+     "A": 86,
+     "B++": 76,
+     "B+": 65,
+     "B": 45
+    }
+   },
+   "數學": {
+    "mode": "score",
+    "thresholds": {
+     "A++": 92,
+     "A+": 88,
+     "A": 80,
+     "B++": 68,
+     "B+": 56,
+     "B": 36
+    }
+   }
+  },
+  "國語": {
+   "showTotalScore": true,
+   "maxScore": 100,
+   "skills": [
+    "謎語與聯想",
+    "擬人修辭辨識",
+    "題辭應用",
+    "古詩賞析與情感",
+    "修辭綜合辨識",
+    "雙關修辭辨識",
+    "古詩詞意理解",
+    "邏輯與句意改寫",
+    "成語字形辨識",
+    "年齡代稱詞",
+    "字音辨識",
+    "詞語應用",
+    "一詞多義辨析",
+    "詞性辨識",
+    "句意邏輯改寫",
+    "成語反義辨析",
+    "語意邏輯判讀",
+    "閱讀理解與細節",
+    "閱讀理解與推論",
+    "病句修改",
+    "語意邏輯改寫",
+    "文意主旨理解",
+    "閱讀理解與應用",
+    "古詩因果關係",
+    "古詩情感表達",
+    "古詩賞析與推論",
+    "說明文結構順序",
+    "閱讀理解與實驗推論"
+   ],
+   "questions": [
+    {
+     "id": 1,
+     "correct": "B",
+     "skill": [
+      "謎語與聯想"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 2,
+     "correct": "D",
+     "skill": [
+      "擬人修辭辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 3,
+     "correct": "A",
+     "skill": [
+      "題辭應用"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 4,
+     "correct": "C",
+     "skill": [
+      "古詩賞析與情感"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 5,
+     "correct": "B",
+     "skill": [
+      "修辭綜合辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 6,
+     "correct": "D",
+     "skill": [
+      "雙關修辭辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 7,
+     "correct": "A",
+     "skill": [
+      "古詩詞意理解"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 8,
+     "correct": "C",
+     "skill": [
+      "邏輯與句意改寫"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 9,
+     "correct": "D",
+     "skill": [
+      "成語字形辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 10,
+     "correct": "B",
+     "skill": [
+      "年齡代稱詞"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 11,
+     "correct": "C",
+     "skill": [
+      "字音辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 12,
+     "correct": "A",
+     "skill": [
+      "詞語應用"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 13,
+     "correct": "D",
+     "skill": [
+      "一詞多義辨析"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 14,
+     "correct": "C",
+     "skill": [
+      "詞性辨識"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 15,
+     "correct": "A",
+     "skill": [
+      "句意邏輯改寫"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 16,
+     "correct": "B",
+     "skill": [
+      "成語反義辨析"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 17,
+     "correct": "A",
+     "skill": [
+      "詞語應用"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 18,
+     "correct": "D",
+     "skill": [
+      "語意邏輯判讀"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 19,
+     "correct": "B",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 20,
+     "correct": "C",
+     "skill": [
+      "閱讀理解與推論"
+     ],
+     "weight": 3
+    },
+    {
+     "id": 21,
+     "correct": "A",
+     "skill": [
+      "病句修改"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 22,
+     "correct": "D",
+     "skill": [
+      "語意邏輯改寫"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 23,
+     "correct": "D",
+     "skill": [
+      "文意主旨理解"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 24,
+     "correct": "B",
+     "skill": [
+      "閱讀理解與應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 25,
+     "correct": "C",
+     "skill": [
+      "古詩詞意理解"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 26,
+     "correct": "A",
+     "skill": [
+      "古詩因果關係"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 27,
+     "correct": "B",
+     "skill": [
+      "古詩情感表達"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 28,
+     "correct": "C",
+     "skill": [
+      "古詩賞析與推論"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 29,
+     "correct": "D",
+     "skill": [
+      "說明文結構順序"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 30,
+     "correct": "A",
+     "skill": [
+      "閱讀理解與實驗推論"
+     ],
+     "weight": 4
+    }
+   ]
+  },
+  "英語": {
+   "showTotalScore": true,
+   "maxScore": 100,
+   "nonChoice": {
+    "label": "翻譯題得分 (0～6 題，參考會考佔總分 20%)",
+    "displayLabel": "翻譯題得分",
+    "min": 0,
+    "max": 6,
+    "step": 0.5,
+    "placeholder": "請輸入 0～6"
+   },
+   "weightedConfig": {
+    "choiceWeight": 80,
+    "nonChoiceWeight": 20,
+    "nonChoiceMax": 6
+   },
+   "skills": [
+    "字彙辨識",
+    "be動詞與主詞一致",
+    "不定冠詞a/an",
+    "助動詞can問答",
+    "助動詞與原形動詞",
+    "現在進行式",
+    "現在分詞後位修飾",
+    "名詞數量詞",
+    "疑問詞與some/any",
+    "祈使句",
+    "Let's祈使句",
+    "疑問詞辨析",
+    "常用介系詞",
+    "圖表判讀與條件",
+    "圖表判讀與推理",
+    "圖表判讀與時間",
+    "短文閱讀與圖意",
+    "閱讀理解與細節",
+    "生活資訊判讀",
+    "生活資訊推論",
+    "字彙脈絡猜測",
+    "閱讀理解與主旨",
+    "閱讀理解與推論"
+   ],
+   "questions": [
+    {
+     "id": 1,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 2,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 3,
+     "correct": "D",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 4,
+     "correct": "C",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 5,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 6,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 7,
+     "correct": "D",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 8,
+     "correct": "D",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 9,
+     "correct": "D",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 10,
+     "correct": "B",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 11,
+     "correct": "B",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 12,
+     "correct": "A",
+     "skill": [
+      "字彙辨識"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 13,
+     "correct": "B",
+     "skill": [
+      "be動詞與主詞一致"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 14,
+     "correct": "C",
+     "skill": [
+      "不定冠詞a/an"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 15,
+     "correct": "B",
+     "skill": [
+      "助動詞can問答"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 16,
+     "correct": "A",
+     "skill": [
+      "助動詞與原形動詞"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 17,
+     "correct": "A",
+     "skill": [
+      "現在進行式"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 18,
+     "correct": "A",
+     "skill": [
+      "現在分詞後位修飾"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 19,
+     "correct": "B",
+     "skill": [
+      "名詞數量詞"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 20,
+     "correct": "C",
+     "skill": [
+      "疑問詞與some/any"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 21,
+     "correct": "D",
+     "skill": [
+      "祈使句"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 22,
+     "correct": "C",
+     "skill": [
+      "Let's祈使句"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 23,
+     "correct": "B",
+     "skill": [
+      "疑問詞辨析"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 24,
+     "correct": "B",
+     "skill": [
+      "常用介系詞"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 25,
+     "correct": "C",
+     "skill": [
+      "圖表判讀與條件"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 26,
+     "correct": "D",
+     "skill": [
+      "圖表判讀與推理"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 27,
+     "correct": "B",
+     "skill": [
+      "圖表判讀與時間"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 28,
+     "correct": "C",
+     "skill": [
+      "圖表判讀與時間"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 29,
+     "correct": "C",
+     "skill": [
+      "短文閱讀與圖意"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 30,
+     "correct": "D",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 31,
+     "correct": "C",
+     "skill": [
+      "生活資訊判讀"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 32,
+     "correct": "D",
+     "skill": [
+      "生活資訊推論"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 33,
+     "correct": "D",
+     "skill": [
+      "字彙脈絡猜測"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 34,
+     "correct": "C",
+     "skill": [
+      "閱讀理解與主旨"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 35,
+     "correct": "A",
+     "skill": [
+      "閱讀理解與推論"
+     ],
+     "weight": 5
+    },
+    {
+     "id": 36,
+     "correct": "A",
+     "skill": [
+      "閱讀理解與細節"
+     ],
+     "weight": 5
+    }
+   ]
+  },
+  "數學": {
+   "inputMode": "fill",
+   "hasNonChoice": false,
+   "showTotalScore": true,
+   "maxScore": 100,
+   "skills": [
+    "比與比值",
+    "最大公因數應用",
+    "最小公倍數應用",
+    "速率問題",
+    "規律問題",
+    "間隔與植樹問題",
+    "圓周長與扇形",
+    "圓周長與複合圖形",
+    "最小公倍數與時間",
+    "比與比例分配",
+    "和差問題",
+    "小數除法與餘數",
+    "圓面積與複合圖形",
+    "規律與數列",
+    "追趕問題",
+    "雞兔問題",
+    "公倍數與植樹問題",
+    "分數乘除與比例",
+    "圓面積與扇形",
+    "分數四則與餘數",
+    "最佳化與小數應用",
+    "數量關係與聯立推論"
+   ],
+   "questions": [
+    {
+     "id": 1,
+     "correct": "2/5",
+     "skill": [
+      "比與比值"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 2,
+     "correct": "6",
+     "skill": [
+      "最大公因數應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 3,
+     "correct": "12",
+     "skill": [
+      "最小公倍數應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 4,
+     "correct": "1260",
+     "skill": [
+      "速率問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 5,
+     "correct": "46",
+     "skill": [
+      "規律問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 6,
+     "correct": "200",
+     "skill": [
+      "間隔與植樹問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 7,
+     "correct": "49.12",
+     "skill": [
+      "圓周長與扇形"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 8,
+     "correct": "187.92",
+     "skill": [
+      "圓周長與複合圖形"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 9,
+     "correct": "5",
+     "skill": [
+      "最大公因數應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 10,
+     "correct": "09:12",
+     "skill": [
+      "最小公倍數與時間"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 11,
+     "correct": "0.4",
+     "skill": [
+      "比與比例分配"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 12,
+     "correct": "62",
+     "skill": [
+      "和差問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 13,
+     "correct": "0.1",
+     "skill": [
+      "小數除法與餘數"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 14,
+     "correct": "0.628",
+     "skill": [
+      "圓面積與複合圖形"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 15,
+     "correct": "38",
+     "skill": [
+      "和差問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 16,
+     "correct": "90",
+     "skill": [
+      "速率問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 17,
+     "correct": "6",
+     "skill": [
+      "規律與數列"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 18,
+     "correct": "670",
+     "skill": [
+      "追趕問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 19,
+     "correct": "11",
+     "skill": [
+      "雞兔問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 20,
+     "correct": "19",
+     "skill": [
+      "公倍數與植樹問題"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 21,
+     "correct": "2",
+     "skill": [
+      "分數乘除與比例"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 22,
+     "correct": "31.4",
+     "skill": [
+      "圓面積與扇形"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 23,
+     "correct": "1/8",
+     "skill": [
+      "分數四則與餘數"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 24,
+     "correct": "501",
+     "skill": [
+      "最佳化與小數應用"
+     ],
+     "weight": 4
+    },
+    {
+     "id": 25,
+     "correct": "36",
+     "skill": [
+      "數量關係與聯立推論"
+     ],
+     "weight": 4
+    }
+   ]
+  }
+ }
+}

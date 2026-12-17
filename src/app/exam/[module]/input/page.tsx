@@ -53,6 +53,27 @@ function LetterGrid({ spec, values, onChange }: { spec: InputSpec; values: strin
   );
 }
 
+// 填答題（學築盃數學：分數、帶分數、小數、時間）。答案長度不固定，因此不自動跳格（與原系統相同），
+// 按 Enter 跳下一格。比對時會自動處理全形字、「又」、空白等寫法（見 xuezhu-cup/scoring normalizeFillAnswer）。
+function FillGrid({ spec, values, onChange }: { spec: InputSpec; values: string[]; onChange: (v: string[]) => void }) {
+  const refs = useRef<(HTMLInputElement | null)[]>([]);
+  return (
+    <div style={{ padding: "16px 40px", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "10px 14px" }}>
+      {values.map((v, i) => (
+        <label key={i} title={spec.hints?.[i] ?? ""} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span className="mono" style={{ fontSize: 11, color: C.muted, minWidth: 30, textAlign: "right" }}>{String(i + 1).padStart(2, "0")}</span>
+          <input ref={el => { refs.current[i] = el; }} value={v}
+            onChange={e => { const n = [...values]; n[i] = e.target.value.slice(0, 20); onChange(n); }}
+            onKeyDown={e => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); refs.current[i + 1]?.focus(); } }}
+            inputMode="text" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} maxLength={20} placeholder="答案"
+            style={{ width: 96, padding: "5px 6px", textAlign: "center", fontFamily: "'JetBrains Mono', monospace", fontSize: 14, fontWeight: 600, color: C.ink,
+              background: v.trim() ? "transparent" : "rgba(176,64,44,.05)", border: `1.5px solid ${v.trim() ? C.ink : C.rule}`, outline: "none" }} />
+        </label>
+      ))}
+    </div>
+  );
+}
+
 // 逐題點選答對／答錯（與 FIVE 填分頁相同操作）
 function BoolList({ values, onChange }: { values: boolean[]; onChange: (v: boolean[]) => void }) {
   return (
@@ -97,7 +118,7 @@ function InputForm({ spec, branch }: { spec: ModuleSpec; branch: string }) {
     getAnswers(spec.id, exam, branch, student).then(map => {
       if (cancelled) return;
       const row = map[student]?.[subject];
-      if (input.kind === "letter") setLetters(row ? (row.answers as string[]) : Array(input.count).fill(""));
+      if (input.kind !== "bool") setLetters(row ? (row.answers as string[]) : Array(input.count).fill(""));
       else setBools(row ? (row.answers as boolean[]) : Array(input.count).fill(true));
       setNonChoice(typeof row?.extra?.nonChoice === "number" ? String(row.extra.nonChoice) : "");
       setLoaded(true);
@@ -109,9 +130,9 @@ function InputForm({ spec, branch }: { spec: ModuleSpec; branch: string }) {
     return <PaperPage maxWidth={720}><ErrorLine text="網址參數錯誤" /><div style={{ padding: "0 44px 30px" }}><a href={rosterUrl} style={{ color: C.accent }}>返回名冊</a></div></PaperPage>;
   }
 
-  const answers = input.kind === "letter" ? letters : bools;
+  const answers = input.kind === "bool" ? bools : letters;
   const extra = input.nonChoice ? { nonChoice: nonChoice.trim() === "" ? NaN : Number(nonChoice) } : {};
-  const filled = input.kind === "letter" ? letters.filter(Boolean).length : bools.length;
+  const filled = input.kind === "bool" ? bools.length : letters.filter(v => v.trim()).length;
   const correct = input.kind === "bool" ? bools.filter(Boolean).length : null;
 
   async function handleSave(): Promise<boolean> {
@@ -166,7 +187,8 @@ function InputForm({ spec, branch }: { spec: ModuleSpec; branch: string }) {
 
       <div style={{ padding: "10px 40px", borderBottom: `1px solid ${C.ruleLight}`, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <span className="mono" style={{ fontSize: 9, letterSpacing: ".2em", color: C.muted }}>
-          {input.kind === "letter" ? `輸入 ${input.letters!.split("").join("/")} 後自動跳格` : "每題作答結果 · 點擊切換"}
+          {input.kind === "letter" ? `輸入 ${input.letters!.split("").join("/")} 後自動跳格`
+            : input.kind === "fill" ? "填入答案（如 2/5、1 13/24、09:12）· Enter 跳下一格" : "每題作答結果 · 點擊切換"}
         </span>
         <span className="mono" style={{ fontSize: 11, color: C.inkSoft }}>
           {correct === null
@@ -180,15 +202,17 @@ function InputForm({ spec, branch }: { spec: ModuleSpec; branch: string }) {
           {input.nonChoice && (
             <div style={{ padding: "14px 40px 0", display: "flex", alignItems: "center", gap: 12 }}>
               <span className="serif" style={{ fontSize: 14, fontWeight: 700, color: C.ink }}>{input.nonChoice.label}</span>
-              <input type="number" min={input.nonChoice.min} max={input.nonChoice.max} step={1} value={nonChoice}
+              <input type="number" min={input.nonChoice.min} max={input.nonChoice.max} step={input.nonChoice.step ?? 1} value={nonChoice}
                 onChange={e => { setNonChoice(e.target.value); setDirty(true); setSaved(false); }}
                 placeholder={`${input.nonChoice.min}～${input.nonChoice.max}`}
                 style={{ width: 80, padding: "5px 8px", fontFamily: "'JetBrains Mono', monospace", fontSize: 15, border: `1.5px solid ${C.ink}`, background: "transparent", color: C.ink }} />
-              <span className="mono" style={{ fontSize: 10, color: C.muted }}>（{input.nonChoice.min}～{input.nonChoice.max} 的整數）</span>
+              <span className="mono" style={{ fontSize: 10, color: C.muted }}>（{input.nonChoice.min}～{input.nonChoice.max}{(input.nonChoice.step ?? 1) === 1 ? " 的整數" : `，可填 ${input.nonChoice.step} 分`}）</span>
             </div>
           )}
           {input.kind === "letter"
             ? <LetterGrid spec={input} values={letters} onChange={v => { setLetters(v); setDirty(true); setSaved(false); }} />
+            : input.kind === "fill"
+            ? <FillGrid spec={input} values={letters} onChange={v => { setLetters(v); setDirty(true); setSaved(false); }} />
             : <BoolList values={bools} onChange={v => { setBools(v); setDirty(true); setSaved(false); }} />}
         </>
       )}

@@ -10,6 +10,7 @@
 | SYSTEM·03 國中模考成績單 | `/exam/junior-mock` | czpeanut/test-output-sys.（`quizData.js` + `script.js`） | `src/exams/junior-mock/data.json`（由 `allGradeData` 原樣轉出） |
 | SYSTEM·04 國小學力檢測成績單 | `/exam/elementary` | czpeanut/Transcript-Export-System（`src/data.ts` + `App.tsx`） | `src/exams/elementary/data.ts`（原檔複製） |
 | SYSTEM·05 國小學科能力檢測成績單 | `/exam/elementary-basic` | 三份 Excel 活頁簿（資料區 + 各補習班成績單分頁） | `src/exams/elementary-basic/data.json`（由 Excel 公式自動解析） |
+| SYSTEM·06 學築盃學力競賽成績單 | `/exam/xuezhu-cup` | 行政端新版網頁系統（quizData.js + script.js + style.css） | `src/exams/xuezhu-cup/data.json`、`comments.json`（評語矩陣） |
 
 原則：
 - FIVE 既有程式（`/report`、`/api/report/*`、`src/components`、`src/lib`、`src/data`、`report_*` 資料表）**完全未修改**，只在首頁 `src/app/page.tsx` 加入三張入口卡片。
@@ -28,6 +29,7 @@ src/exams/
   junior-mock/       國中模考：data.json、scoring.ts、Report.tsx
   elementary/        國小學力檢測：data.ts、scoring.ts、Report.tsx
   elementary-basic/  國小學科能力檢測（Excel）：data.json、scoring.ts、Report.tsx
+  xuezhu-cup/       學築盃學力競賽：data.json、comments.json、scoring.ts、Report.tsx、report.css（成績單完全沿用原系統樣式，不套牛皮紙模板）
 src/app/exam/[module]/         名冊（分校登入、切換考卷、新增／編輯／刪除學生、下載全體 PDF）
 src/app/exam/[module]/input/   逐科登記作答
 src/app/exam/[module]/view/    成績單預覽（畫面即 PDF 來源）＋下載 PDF
@@ -55,6 +57,7 @@ supabase-exam-setup.sql        新資料表建表 SQL
 - 國中模考：`src/exams/junior-mock/data.json`
 - 國小學力檢測：`src/exams/elementary/data.ts`
 - 國小學科能力檢測：`src/exams/elementary-basic/data.json`（年級對應：fileB＝小四、fileC＝小五、fileA＝小六，見 `scoring.ts` 的 `EB_EXAMS`）
+- 學築盃學力競賽：`src/exams/xuezhu-cup/data.json`（小五／小六；數學為填答題、英語含翻譯題 0～6 分、間隔 0.5）
 - 分校清單：`src/lib/branches.ts`（會同時影響 FIVE 的分校選單）。舊系統的「達陣」經行政端確認即「達學文理」（復興校、德忠校），分校清單原本就有，不需新增。
 
 ## 5. 驗證紀錄

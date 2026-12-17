@@ -3,18 +3,20 @@
 import { JM_EXAMS, jmSubjects, jmSubjectData } from "./junior-mock/scoring";
 import { EL_GRADES, EL_SUBJECTS, elQuestions } from "./elementary/scoring";
 import { EB_EXAMS, EB_SUBJECTS, EB_QUESTION_COUNT } from "./elementary-basic/scoring";
+import { XC_EXAMS, xcSubjects, xcSubjectData } from "./xuezhu-cup/scoring";
 import { menuItem } from "./menu";
 
-export type ModuleId = "junior-mock" | "elementary" | "elementary-basic";
+export type ModuleId = "junior-mock" | "elementary" | "elementary-basic" | "xuezhu-cup";
 
 export interface Option { key: string; name: string }
 
 export interface InputSpec {
-  kind: "letter" | "bool";
+  kind: "letter" | "bool" | "fill";   // fill：填答題（學築盃數學，答案為數字／分數／時間）
   count: number;
   letters?: string;            // kind=letter 時可輸入的選項
   hints?: string[];            // 每題滑鼠提示（原系統顯示的知識點）
-  nonChoice?: { label: string; min: number; max: number }; // 國中模考數學非選題得分
+  // 非選題得分（國中模考數學 0～6 整數；學築盃英語翻譯題 0～6、間隔 0.5）
+  nonChoice?: { label: string; min: number; max: number; step?: number };
 }
 
 export interface StudentField { key: "school" | "examDate"; label: string; placeholder: string; required: boolean }
@@ -83,6 +85,28 @@ export const MODULES: Record<ModuleId, ModuleSpec> = {
       { key: "examDate", label: "應試日期", placeholder: "", required: true },
     ],
   },
+  "xuezhu-cup": {
+    id: "xuezhu-cup",
+    no: menuItem("xuezhu-cup").no,
+    title: menuItem("xuezhu-cup").title,
+    desc: [...menuItem("xuezhu-cup").desc],
+    examLabel: "測驗項目",
+    exams: XC_EXAMS.map(e => ({ key: e, name: e })),
+    subjects: exam => xcSubjects(exam).map(s => ({ key: s, name: s })),
+    input: (exam, subject) => {
+      const d = xcSubjectData(exam, subject);
+      if (!d) return null;
+      const nc = d.nonChoice;
+      return {
+        kind: d.inputMode === "fill" ? "fill" : "letter",
+        count: d.questions.length,
+        letters: d.inputMode === "fill" ? undefined : "ABCDE",
+        hints: d.questions.map(q => q.skill.join(" / ")),
+        nonChoice: nc ? { label: nc.displayLabel || "非選題得分", min: nc.min ?? 0, max: nc.max ?? 6, step: nc.step ?? 1 } : undefined,
+      };
+    },
+    studentFields: [{ key: "school", label: "就讀學校", placeholder: "XX國小", required: true }],
+  },
 };
 
 export const MODULE_IDS = Object.keys(MODULES) as ModuleId[];
@@ -100,6 +124,9 @@ export function validateAnswers(spec: InputSpec, answers: unknown, extra: Extra 
   if (!Array.isArray(answers) || answers.length !== spec.count) return `作答題數不符（應為 ${spec.count} 題）`;
   if (spec.kind === "bool") {
     if (!answers.every(a => typeof a === "boolean")) return "作答格式錯誤";
+  } else if (spec.kind === "fill") {
+    const missing = answers.findIndex(a => typeof a !== "string" || !a.trim() || a.length > 20);
+    if (missing >= 0) return `第 ${missing + 1} 題尚未作答`;
   } else {
     const letters = spec.letters ?? "";
     const missing = answers.findIndex(a => typeof a !== "string" || a.length !== 1 || !letters.includes(a));
@@ -107,8 +134,10 @@ export function validateAnswers(spec: InputSpec, answers: unknown, extra: Extra 
   }
   if (spec.nonChoice) {
     const v = extra?.nonChoice;
-    if (typeof v !== "number" || !Number.isInteger(v) || v < spec.nonChoice.min || v > spec.nonChoice.max) {
-      return `請輸入${spec.nonChoice.label}（${spec.nonChoice.min}～${spec.nonChoice.max} 的整數）`;
+    const { label, min, max, step = 1 } = spec.nonChoice;
+    const onStep = typeof v === "number" && Number.isFinite(v) && Math.abs(v / step - Math.round(v / step)) < 1e-9;
+    if (typeof v !== "number" || !onStep || v < min || v > max) {
+      return step === 1 ? `請輸入${label}（${min}～${max} 的整數）` : `請輸入${label}（${min}～${max}，間隔 ${step}）`;
     }
   }
   return null;

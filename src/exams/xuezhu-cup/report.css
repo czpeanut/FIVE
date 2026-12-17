@@ -1,0 +1,111 @@
+/*
+ * 學築盃學力競賽成績單：逐條沿用行政端提供的 style.css（成績單區塊），
+ * 數值採原檔「彩色印刷列印優化」(@media print) 的 A4 版本。所有選擇器限定在 .xcr 底下，不影響其他系統。
+ */
+.xcr, .xcr *{ box-sizing:border-box; }
+.xcr{
+  width:794px; height:1123px; overflow:hidden; flex-shrink:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:9.5pt; line-height:1.25;
+  background:#ffffff; color:#0f172a;
+  padding:6mm 10mm; border-top:5px solid #1d4ed8;
+  display:flex; flex-direction:column;
+}
+.xcr .report-header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding-bottom:6pt; margin-bottom:8pt; border-bottom:2px solid #1d4ed8;
+}
+.xcr .brand-lockup{ display:flex; align-items:center; gap:10px; }
+.xcr .brand-logo-img{ height:52px; width:auto; display:block; flex-shrink:0; }
+.xcr .brand-divider{ width:1.5px; height:34px; background:#bfdbfe; margin:0 4px; }
+.xcr .logo{
+  font-size:.68em; font-weight:800; letter-spacing:.1em; line-height:1.3;
+  text-transform:uppercase; color:#1e40af;
+  background:#eff6ff; padding:4px 9px; border-radius:0; border:1px solid #dbeafe;
+}
+.xcr .report-title-wrap{ text-align:right; }
+.xcr .report-title{ font-size:1.45em; font-weight:900; color:#0f172a; letter-spacing:.02em; }
+.xcr .report-subtitle{ font-size:.78em; color:#1d4ed8; margin-top:3px; font-weight:600; }
+
+.xcr .info-section{
+  display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr;
+  border:1px solid #bfdbfe; border-radius:0; overflow:hidden;
+  margin-bottom:8pt; background:#f8faff;
+}
+.xcr .info-card{ padding:4pt 8pt; border-right:1px solid #dbeafe; min-width:0; }
+.xcr .info-card:last-child{ border-right:none; }
+.xcr .info-label{ font-size:.72em; font-weight:700; color:#2563eb; margin-bottom:2px; }
+.xcr .info-value{ font-size:.96em; font-weight:800; color:#0f172a; white-space:nowrap; }
+
+.xcr .summary-section{
+  margin-bottom:8pt; border:1px solid #bfdbfe; border-radius:0; padding:8pt 12pt;
+  background:linear-gradient(135deg,#eff6ff 0%,#fefce8 100%); color:#0f172a;
+}
+.xcr .summary-dashboard{ display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+.xcr .gauge-box{ display:flex; align-items:center; gap:14px; }
+.xcr .gauge-svg{ width:76px; height:76px; flex-shrink:0; }
+.xcr .grade-meta{ text-align:left; }
+.xcr .grade-meta-label{ font-size:.78em; font-weight:700; color:#475569; margin-bottom:2px; }
+.xcr .score{ font-size:20pt; font-weight:900; line-height:1.05; margin:0; }
+.xcr .score.tier-a{ color:#1d4ed8; }
+.xcr .score.tier-b{ color:#d97706; }
+.xcr .score.tier-c{ color:#dc2626; }
+.xcr .kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; flex:1; min-width:260px; }
+.xcr .kpi-card{ background:#ffffff; border:1px solid #dbeafe; border-radius:0; padding:4pt 8pt; text-align:left; box-shadow:0 2px 6px rgba(29,78,216,.05); }
+.xcr .kpi-label{ font-size:.72em; font-weight:700; color:#64748b; margin-bottom:3px; }
+.xcr .kpi-value{ font-size:1.1em; font-weight:800; color:#1e3a8a; }
+
+.xcr .section-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.xcr .section-header h3{ margin:0; font-size:1.06em; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px; }
+/* 原檔以 h3::before 畫藍金小方塊；改成實體元素，html2canvas 截圖才穩定 */
+.xcr .section-mark{ display:inline-block; width:10px; height:10px; background:linear-gradient(135deg,#1d4ed8,#eab308); flex-shrink:0; }
+.xcr .section-subtitle{ font-size:.78em; color:#64748b; font-weight:600; }
+
+.xcr .analysis-section{ margin-bottom:20px; }
+.xcr .mastery-overview{ background:#f8fafc; border:1px solid #e2e8f0; border-radius:0; padding:5pt 10pt; margin-bottom:8pt; }
+.xcr .mastery-legend{ display:flex; flex-wrap:wrap; gap:18px; font-size:.82em; font-weight:700; color:#334155; }
+.xcr .legend-item{ display:inline-flex; align-items:center; gap:6px; }
+.xcr .legend-icon{ width:10px; height:10px; border-radius:50%; display:inline-block; flex-shrink:0; }
+.xcr .icon-high{ background:#ecfdf5; border:1.5px solid #6ee7b7; }
+.xcr .icon-med{ background:linear-gradient(90deg,#f59e0b 50%,#fef3c7 50%); border:1.5px solid #d97706; }
+.xcr .icon-low{ background:#dc2626; border:1.5px solid #dc2626; }
+
+.xcr .chart-split-layout{ display:grid; grid-template-columns:270px 1fr; gap:14pt; align-items:stretch; }
+.xcr .radar-panel{
+  background:#f8faff; border:1px solid #dbeafe; border-radius:0; padding:10px 6px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; align-self:stretch;
+}
+.xcr .radar-panel-title{ font-size:.9em; font-weight:800; color:#1e3a8a; margin-bottom:4px; text-align:center; }
+.xcr .radar-svg{ width:100%; max-width:365px; height:auto; display:block; margin:0 auto; }
+
+.xcr .category-cards-list{ display:flex; flex-direction:column; gap:11px; justify-content:center; }
+.xcr .cat-card{ background:#ffffff; border:none; padding:2px 0; }
+.xcr .cat-card-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; }
+.xcr .cat-card-name{ font-size:.92em; font-weight:800; color:#0f172a; }
+.xcr .skill-bar-meta{ display:inline-flex; align-items:center; gap:8px; flex-shrink:0; }
+.xcr .skill-bar-pct{ font-size:.84em; font-weight:800; color:#1e293b; }
+.xcr .skill-pill{ font-size:.7em; font-weight:700; padding:1.5px 8px; border-radius:0; }
+.xcr .pill-high{ background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; }
+.xcr .pill-med{ background:#fef3c7; color:#b45309; border:1px solid #fcd34d; }
+.xcr .pill-low{ background:#dc2626; color:#ffffff; }
+.xcr .skill-track{ height:5px; width:100%; background:#f1f5f9; border-radius:0; overflow:hidden; }
+.xcr .skill-fill{ height:100%; border-radius:0; }
+.xcr .fill-high{ background:#a7f3d0; }
+.xcr .fill-med{ background:#f59e0b; }
+.xcr .fill-low{ background:#dc2626; }
+.xcr .cat-sub-skills{ display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+.xcr .sub-skill-chip{ font-size:.72em; padding:2px 7px; border-radius:0; font-weight:600; border:1px solid #d1fae5; background:#f0fdf4; color:#047857; }
+.xcr .sub-skill-chip.sub-med{ border-color:#fde68a; background:#fffbeb; color:#b45309; }
+.xcr .sub-skill-chip.sub-low{ border-color:#dc2626; background:#dc2626; color:#ffffff; }
+
+.xcr .assessment-section{ margin-top:8pt; padding:8pt 10pt; border-radius:0; background:#f8fafc; border:none; border-left:4px solid #1d4ed8; color:#0f172a; }
+.xcr .assessment-section p{ margin:6px 0 0 0; line-height:1.62; color:#1e293b; font-size:.9em; }
+.xcr .assessment-chips{ display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+.xcr .chip-row{ display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:.78em; }
+.xcr .chip-row-label{ font-weight:700; color:#334155; margin-right:2px; }
+.xcr .tag-chip{ padding:2px 8px; border-radius:0; font-weight:600; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; }
+.xcr .tag-weak{ background:#dc2626; color:#ffffff; border-color:#dc2626; }
+
+.xcr .cram-school-label{ margin-top:8pt; text-align:center; padding-top:5pt; border-top:1px solid #e2e8f0; }
+.xcr .cram-school-label-text{ font-size:.8rem; font-weight:700; letter-spacing:.08em; color:#1e40af; }
+

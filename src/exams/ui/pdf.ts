@@ -9,7 +9,16 @@ export async function capturePages(pdfDoc: import("jspdf").jsPDF | null, element
   // 新建的 jsPDF 自帶一頁空白頁，第一張圖直接放上去
   let first = pdfDoc === null;
   for (const el of elements) {
-    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: "#f2ecdd", logging: false });
+    // 學築盃成績單（.xcr）沿用原系統白底版面。html2canvas 量文字基線時會在「原頁面」插入一張小圖，
+    // Tailwind 預設的 img{display:block} 會讓量測失準、整頁文字往下偏移；截圖期間暫時還原 img 的預設排版。
+    const fix = el.classList.contains("xcr") ? document.createElement("style") : null;
+    if (fix) { fix.textContent = "img{display:inline !important;vertical-align:baseline !important}"; document.head.appendChild(fix); }
+    let canvas: HTMLCanvasElement;
+    try {
+      canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: fix ? "#ffffff" : "#f2ecdd", logging: false });
+    } finally {
+      fix?.remove();
+    }
     if (!first) pdf.addPage();
     pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, pw, ph);
     first = false;
