@@ -32,6 +32,7 @@ export interface ModuleSpec {
   subjects: (exam: string) => Option[];
   input: (exam: string, subject: string) => InputSpec | null;
   studentFields: StudentField[];
+  uploads?: boolean;            // 分校頁面可上傳掃描答案卷到雲端硬碟，上傳到雲端硬碟交由閱卷 Agent 批改（見 src/exams/pipeline.ts）
 }
 
 export const MODULES: Record<ModuleId, ModuleSpec> = {
@@ -108,6 +109,7 @@ export const MODULES: Record<ModuleId, ModuleSpec> = {
       };
     },
     studentFields: [{ key: "school", label: "就讀學校", placeholder: "XX國小", required: true }],
+    uploads: true,
   },
 };
 
