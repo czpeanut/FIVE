@@ -80,3 +80,13 @@ supabase-exam-setup.sql        新資料表建表 SQL
 國三全冊模考 社會 第 49 題：文件知識點為 `S―110`（筆誤），經行政端確認為 S―10「臺灣史的變遷」，已修正。
 
 另依行政端決定，國中模考成績單不再列出「本次考卷沒出題的知識點」（原系統顯示為 0%／待加強），評語也不再提及。
+
+## 答案卷上傳管線（學築盃）
+
+分校頁面「⬆ 上傳答案卷」→ PDF 存進雲端硬碟「答案卷上傳管線/01_待閱卷」（同名 .meta.json 標記分校／測驗／科目）→
+閱卷 Agent 定時批改，結果寫入「02_閱卷結果」→ 分校頁面「匯入成績」透過既有的成績 API 寫入（不新增 Supabase 資料表）。
+
+- 前端：`src/exams/ui/UploadPanel.tsx`、轉換與驗證：`src/exams/pipeline.ts`、設定：`/api/exam/scan-config`
+- Vercel 環境變數：`SCAN_UPLOAD_URL`（Apps Script 網頁應用程式網址）、`SCAN_UPLOAD_TOKEN`
+- Apps Script 原始碼、一次性設定與 Agent 作業說明：test-output-sys 的 `docs/gas/Code.gs`、`docs/SCAN_UPLOAD_ARCHITECTURE.md`
+

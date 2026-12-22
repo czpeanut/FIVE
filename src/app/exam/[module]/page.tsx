@@ -8,6 +8,7 @@ import { getStudents, getAnswers, saveStudent, removeStudent, StudentRow, Answer
 import { buildReportPages } from "@/exams/reports";
 import { capturePages } from "@/exams/ui/pdf";
 import { BranchGate } from "@/exams/ui/BranchGate";
+import { UploadPanel } from "@/exams/ui/UploadPanel";
 import { PaperPage, DoubleRule, Loading, ErrorLine } from "@/exams/ui/Paper";
 import { C, SERIF } from "@/exams/ui/theme";
 
@@ -195,6 +196,8 @@ function Roster({ spec, branch, onChangeBranch }: { spec: ModuleSpec; branch: st
           ＋ 新增學生
         </button>
       </div>
+
+      {spec.uploads && <UploadPanel spec={spec} exam={exam} branch={branch} answers={answers} rosterNames={students.map(s => s.student)} onImported={() => loadData(exam!)} />}
 
       {form && (
         <StudentForm key={form.name || "new"} spec={spec} initialName={form.name} initialInfo={form.info} lockName={form.edit}
