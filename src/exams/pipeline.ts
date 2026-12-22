@@ -18,14 +18,15 @@ export interface ScanUpload {
   results?: unknown; gradedAt?: string; imported?: { importedAt?: string; imported?: number } | null;
 }
 
-export interface UploadSummaryStudent { name: string; needsReview: boolean; lowConfidence: number[]; blanks: number }
+export interface UploadSummaryStudent { name: string; needsReview: boolean; lowConfidence: number[]; notes: string[]; blanks: number }
 export interface UploadSummary { students: UploadSummaryStudent[]; problems: string[] }
 
 // 一位學生一科的匯入資料
-export interface ImportRow { student: string; answers: Answers; extra: Extra; needsReview: boolean; lowConfidence: number[] }
+// notes：閱卷時請分校確認的事項（姓名是推測的、與老師手寫分數不同…），顯示在分校頁面「待確認」區
+export interface ImportRow { student: string; answers: Answers; extra: Extra; needsReview: boolean; lowConfidence: number[]; notes: string[] }
 
 interface GraderRecord {
-  student_name?: unknown; non_choice_score?: unknown; needs_review?: unknown; low_confidence_questions?: unknown;
+  student_name?: unknown; non_choice_score?: unknown; needs_review?: unknown; low_confidence_questions?: unknown; review_notes?: unknown;
   per_question?: { id?: unknown; student?: unknown }[]; answers?: unknown[];
 }
 
@@ -67,9 +68,10 @@ export function convertResults(moduleId: string, exam: string, subject: string, 
     if (bad) { problems.push(`${label}「${name}」：${bad}，未匯入`); return; }
 
     seen.add(name);
+    const notes = Array.isArray(r.review_notes) ? r.review_notes.map(n => String(n ?? "").trim()).filter(Boolean) : [];
     rows.push({
-      student: name, answers, extra,
-      needsReview: r.needs_review === true,
+      student: name, answers, extra, notes,
+      needsReview: r.needs_review === true || notes.length > 0,
       lowConfidence: Array.isArray(r.low_confidence_questions) ? r.low_confidence_questions.map(Number).filter(Number.isFinite) : [],
     });
   });
@@ -79,7 +81,7 @@ export function convertResults(moduleId: string, exam: string, subject: string, 
 export function summarize(converted: { rows: ImportRow[]; problems: string[] }): UploadSummary {
   return {
     students: converted.rows.map(r => ({
-      name: r.student, needsReview: r.needsReview, lowConfidence: r.lowConfidence,
+      name: r.student, needsReview: r.needsReview, lowConfidence: r.lowConfidence, notes: r.notes,
       blanks: (r.answers as string[]).filter(a => a === "").length,
     })),
     problems: converted.problems,

@@ -162,7 +162,7 @@ export function getGradeBand(studentGrade: string, subjectName: string, correctC
 // ====== 填充題答案正規化與比對（不改動原卷答案）======
 // 與讀卡程式（test-output-sys/grader/grade_scans.py 的 normalize_math_answer）採相同規則，
 // 確保手動填答與讀卡匯入的判定一致：全形轉半形、去掉「約／共／每分鐘」等前導詞、「又」轉帶分數、
-// 中文時間「9時12分」→ 9:12、剝除單位（含清單外的量詞，如 人／次／枚）、09:12 與 9:12 視為一致。
+// 中文時間「9時12分」與英文時間「9hr12min」→ 9:12、剝除單位（含清單外的量詞，如 人／次／枚）、09:12 與 9:12 視為一致。
 const UNIT_PATTERN = new RegExp(
   "(平方公尺|平方公分|平方公里|立方公分|立方公尺|分鐘後|分鐘|小時|公升|毫升|公斤|公克|公尺|公分|公里|" +
   "m\\^?2|cm\\^?2|km\\^?2|m²|cm²|min後|min|sec|hr|kg|km|cm|ml|g|m|l|s|" +
@@ -184,6 +184,8 @@ export function normalizeFillAnswer(raw: unknown): string {
   s = s.replace(/又/g, " ");
   const zhTime = s.match(/^0?(\d{1,2})\s*[時點]\s*(\d{1,2})\s*分?$/);
   if (zhTime) return `${Number(zhTime[1])}:${String(Number(zhTime[2])).padStart(2, "0")}`;
+  const enTime = s.match(/^0?(\d{1,2})\s*(?:hrs?|h)\s*(\d{1,2})\s*(?:mins?|m)?$/i);
+  if (enTime) return `${Number(enTime[1])}:${String(Number(enTime[2])).padStart(2, "0")}`;
   s = s.replace(/\s+/g, " ").trim();
   for (let i = 0; i < 2; i++) {
     const stripped = s.replace(UNIT_PATTERN, "").trim();
