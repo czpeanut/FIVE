@@ -9,12 +9,12 @@ import { XuezhuCupPage } from "./xuezhu-cup/Report";
 
 export interface ReportPageProps {
   exam: string; subject: string; student: string; branch: string; info: StudentInfo;
-  answer: AnswerRow; school: { zh: string; char: string };
+  answer: AnswerRow; school: { zh: string; char: string; logo?: string };
   setRef?: (el: HTMLDivElement | null) => void;
 }
 export interface ReportBookProps {
   exam: string; student: string; branch: string; info: StudentInfo;
-  answers: Record<string, AnswerRow>; school: { zh: string; char: string };
+  answers: Record<string, AnswerRow>; school: { zh: string; char: string; logo?: string };
   setRef?: (el: HTMLDivElement | null) => void;
 }
 

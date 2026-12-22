@@ -56,7 +56,7 @@ export function radarSvg(scores: { indicator: string; percent: number }[], size 
 /* ─── 隱藏列印頁（供 html2canvas 截圖）─── */
 export function PrintPage({ branch, student, subject, school, answers, setRef }: {
   branch: string; student: string; subject: Subject;
-  school: { zh: string; char: string };
+  school: { zh: string; char: string; logo?: string };
   answers: StudentAnswers;
   setRef: (el: HTMLDivElement | null) => void;
 }) {
@@ -80,10 +80,16 @@ export function PrintPage({ branch, student, subject, school, answers, setRef }:
         {/* 標頭 */}
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 6 }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
-            <svg width="46" height="46" style={{ flexShrink: 0 }}>
-              <rect x="0.75" y="0.75" width="44.5" height="44.5" fill="none" stroke="#b0402c" strokeWidth="1.5" />
-              <text x="23" y="24" fontFamily="'Noto Serif TC',serif" fontSize="22" fontWeight="900" fill="#b0402c" textAnchor="middle" dominantBaseline="central">{school.char}</text>
-            </svg>
+            {school.logo ? (
+              // 補習班 Logo（高度與原本 46px 印章相同，版面不變）
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={school.logo} alt={school.zh} style={{ height: 46, width: "auto", maxWidth: 90, objectFit: "contain", flexShrink: 0, display: "block" }} />
+            ) : (
+              <svg width="46" height="46" style={{ flexShrink: 0 }}>
+                <rect x="0.75" y="0.75" width="44.5" height="44.5" fill="none" stroke="#b0402c" strokeWidth="1.5" />
+                <text x="23" y="24" fontFamily="'Noto Serif TC',serif" fontSize="22" fontWeight="900" fill="#b0402c" textAnchor="middle" dominantBaseline="central">{school.char}</text>
+              </svg>
+            )}
             <div>
               <div style={{ fontSize: 10, letterSpacing: ".06em", color: "#9a917c", fontFamily: "monospace", marginBottom: 4 }}>{school.zh}　五力指標成績單</div>
               <div style={{ fontWeight: 700, fontSize: 24, color: "#23201a", letterSpacing: ".04em" }}>五力指標測驗成績單</div>

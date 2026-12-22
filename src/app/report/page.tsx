@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BRANCH_GROUPS, getSchoolInfo } from "@/lib/branches";
+import { waitImages } from "@/lib/waitImages";
 import { SUBJECTS, WEEKS, WEEK_ZH, Subject } from "@/lib/types";
 import {
   getStudentList, addStudent, removeStudent,
@@ -167,6 +168,7 @@ function Roster({ branch, onChangeBranch }: { branch: string; onChangeBranch: ()
         for (let i = 0; i < SUBJECTS.length; i++) {
           const el = bulkRefs.current[i];
           if (!el) continue;
+          await waitImages(el);
           const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: "#f2ecdd", logging: false });
           if (!first) pdf.addPage();
           pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, pw, ph);
