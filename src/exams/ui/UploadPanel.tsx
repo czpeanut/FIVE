@@ -101,7 +101,9 @@ export function UploadPanel({ spec, exam, branch, answers, rosterNames, onImport
     const review = summary.students.filter(s => s.needsReview).length;
     const lines = [`匯入 ${rows.length} 位學生的「${u.subject}」作答？`];
     if (overwrite) lines.push(`其中 ${overwrite} 位已有${u.subject}成績，會被讀卡結果覆蓋。`);
-    if (review) lines.push(`有 ${review} 位標記為需人工複核，匯入後請到填答頁確認。`);
+    const checks = summary.students.filter(s => s.notes.length > 0 || s.lowConfidence.length > 0).length;
+    if (checks) lines.push(`有 ${checks} 位有待確認事項（列在上傳紀錄中），匯入後請到填答頁確認。`);
+    else if (review) lines.push(`有 ${review} 位標記為需人工複核，匯入後請到填答頁確認。`);
     if (!confirm(lines.join("\n"))) return;
     setMsg(null);
     try {
@@ -175,6 +177,7 @@ export function UploadPanel({ spec, exam, branch, answers, rosterNames, onImport
               {uploads.map(u => {
                 const summary = u.results ? summarize(convertResults(spec.id, exam, u.subject, u.results)) : null;
                 const review = summary?.students.filter(s => s.needsReview) ?? [];
+                const checks = summary?.students.filter(s => s.notes.length > 0 || s.lowConfidence.length > 0) ?? [];
                 return (
                   <div key={u.base} style={{ borderTop: `1px solid ${C.ruleLight}`, padding: "9px 0", display: "grid", gridTemplateColumns: "88px 52px 1fr auto", gap: 10, alignItems: "start" }}>
                     <span className="mono" style={{ fontSize: 10, color: C.muted, paddingTop: 2 }}>{fmtTime(u.uploadedAt)}</span>
@@ -186,7 +189,19 @@ export function UploadPanel({ spec, exam, branch, answers, rosterNames, onImport
                         {summary && <span style={{ color: C.inkSoft }}>　{summary.students.length} 位學生{review.length ? `・${review.length} 位需複核` : ""}</span>}
                         {u.status === "imported" && u.imported?.importedAt && <span style={{ color: C.muted }}>　{fmtTime(u.imported.importedAt)}</span>}
                       </div>
-                      {review.length > 0 && <div className="mono" style={{ fontSize: 9, color: C.muted, marginTop: 2 }}>需複核：{review.map(s => s.name + (s.lowConfidence.length ? `（第 ${s.lowConfidence.join("、")} 題）` : "")).join("、")}</div>}
+                      {checks.length > 0 && (
+                        <div style={{ marginTop: 6, padding: "8px 10px", background: C.paperLight, borderLeft: `3px solid ${C.accent}` }}>
+                          <div className="serif" style={{ fontSize: 12, fontWeight: 700, color: C.accent, marginBottom: 4 }}>待確認（{checks.length} 位）：請對照紙本確認，需要修改的匯入後到填答頁更正</div>
+                          {checks.map(s => (
+                            <div key={s.name} className="serif" style={{ fontSize: 12, color: C.ink, lineHeight: 1.6 }}>
+                              <b>{s.name}</b>
+                              {s.lowConfidence.length > 0 && <span style={{ color: C.inkSoft }}>　字跡不清：第 {s.lowConfidence.join("、")} 題</span>}
+                              {s.notes.map((n, i) => <div key={i} style={{ paddingLeft: 12, color: C.inkSoft }}>・{n}</div>)}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {review.length > checks.length && <div className="mono" style={{ fontSize: 9, color: C.muted, marginTop: 4 }}>{u.subject === "英語" ? "英語翻譯分為閱卷建議分，" : ""}其餘 {review.length - checks.length} 位已標記複核，匯入後可在填答頁修改</div>}
                       {summary?.problems.map((p, i) => <div key={i} className="mono" style={{ fontSize: 9, color: C.accent, marginTop: 2 }}>⚠ {p}</div>)}
                       {u.error && <div className="mono" style={{ fontSize: 9, color: C.accent, marginTop: 2 }}>⚠ {u.error}</div>}
                     </div>
