@@ -17,6 +17,7 @@ export interface InputSpec {
   hints?: string[];            // 每題滑鼠提示（原系統顯示的知識點）
   // 非選題得分（國中模考數學 0～6 整數；學築盃英語翻譯題 0～6、間隔 0.5）
   nonChoice?: { label: string; min: number; max: number; step?: number };
+  allowBlank?: boolean;        // 允許空白題（視為未作答、答錯）：學築盃讀卡匯入的卷面有空白
 }
 
 export interface StudentField { key: "school" | "examDate"; label: string; placeholder: string; required: boolean }
@@ -103,6 +104,7 @@ export const MODULES: Record<ModuleId, ModuleSpec> = {
         letters: d.inputMode === "fill" ? undefined : "ABCDE",
         hints: d.questions.map(q => q.skill.join(" / ")),
         nonChoice: nc ? { label: nc.displayLabel || "非選題得分", min: nc.min ?? 0, max: nc.max ?? 6, step: nc.step ?? 1 } : undefined,
+        allowBlank: true,
       };
     },
     studentFields: [{ key: "school", label: "就讀學校", placeholder: "XX國小", required: true }],
@@ -125,11 +127,11 @@ export function validateAnswers(spec: InputSpec, answers: unknown, extra: Extra 
   if (spec.kind === "bool") {
     if (!answers.every(a => typeof a === "boolean")) return "作答格式錯誤";
   } else if (spec.kind === "fill") {
-    const missing = answers.findIndex(a => typeof a !== "string" || !a.trim() || a.length > 20);
+    const missing = answers.findIndex(a => typeof a !== "string" || (!a.trim() && !spec.allowBlank) || a.length > 20);
     if (missing >= 0) return `第 ${missing + 1} 題尚未作答`;
   } else {
     const letters = spec.letters ?? "";
-    const missing = answers.findIndex(a => typeof a !== "string" || a.length !== 1 || !letters.includes(a));
+    const missing = answers.findIndex(a => typeof a !== "string" || (a === "" ? !spec.allowBlank : a.length !== 1 || !letters.includes(a)));
     if (missing >= 0) return `第 ${missing + 1} 題尚未作答或不是 ${letters.split("").join("/")}`;
   }
   if (spec.nonChoice) {

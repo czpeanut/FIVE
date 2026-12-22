@@ -160,17 +160,41 @@ export function getGradeBand(studentGrade: string, subjectName: string, correctC
 }
 
 // ====== 填充題答案正規化與比對（不改動原卷答案）======
+// 與讀卡程式（test-output-sys/grader/grade_scans.py 的 normalize_math_answer）採相同規則，
+// 確保手動填答與讀卡匯入的判定一致：全形轉半形、去掉「約／共／每分鐘」等前導詞、「又」轉帶分數、
+// 中文時間「9時12分」→ 9:12、剝除單位（含清單外的量詞，如 人／次／枚）、09:12 與 9:12 視為一致。
+const UNIT_PATTERN = new RegExp(
+  "(平方公尺|平方公分|平方公里|立方公分|立方公尺|分鐘後|分鐘|小時|公升|毫升|公斤|公克|公尺|公分|公里|" +
+  "m\\^?2|cm\\^?2|km\\^?2|m²|cm²|min後|min|sec|hr|kg|km|cm|ml|g|m|l|s|" +
+  "包|根|秒|段|元|輛|盞|題|支|枝|張|條|個|本|位|顆|只|隻|倍|度|分|時|後)+$", "i");
+const NUMBER_THEN_TEXT = /^(\d+(?:\.\d+)?(?: \d+\/\d+|\/\d+)?)\s*([^\d\s/:.].*)$/;
+
+function stripTrailingUnitText(s: string): string {
+  const m = s.match(NUMBER_THEN_TEXT);
+  if (!m) return s;
+  const rest = m[2].replace(/\^[23]|[²³]/g, "");
+  return /\d/.test(rest) ? s : m[1];
+}
+
 export function normalizeFillAnswer(raw: unknown): string {
   if (raw === null || raw === undefined) return "";
-  let str = String(raw).trim();
-  str = str.replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)); // 全形英數符號轉半形
-  str = str.replace(/　/g, " ");
-  str = str.replace(/又/g, " ");                                   // 帶分數「1又13/24」→「1 13/24」
-  str = str.replace(/\s*\/\s*/g, "/").replace(/\s*:\s*/g, ":");    // 斜線、冒號兩側空白
-  str = str.replace(/\s+/g, " ").trim();
-  const timeMatch = str.match(/^0?(\d{1,2}):(\d{2})$/);            // 09:12 與 9:12 視為一致
-  if (timeMatch) str = `${Number(timeMatch[1])}:${timeMatch[2]}`;
-  return str.toUpperCase();
+  let s = String(raw).trim();
+  s = s.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).replace(/\u3000/g, " ").trim();
+  s = s.replace(/^(每分鐘|大約|約|共|剩|還剩)\s*/, "");
+  s = s.replace(/又/g, " ");
+  const zhTime = s.match(/^0?(\d{1,2})\s*[時點]\s*(\d{1,2})\s*分?$/);
+  if (zhTime) return `${Number(zhTime[1])}:${String(Number(zhTime[2])).padStart(2, "0")}`;
+  s = s.replace(/\s+/g, " ").trim();
+  for (let i = 0; i < 2; i++) {
+    const stripped = s.replace(UNIT_PATTERN, "").trim();
+    if (stripped === s) break;
+    s = stripped;
+  }
+  s = s.replace(/\s*\/\s*/g, "/").replace(/\s*:\s*/g, ":").replace(/\s+/g, " ").trim();
+  s = stripTrailingUnitText(s);
+  const time = s.match(/^0?(\d{1,2}):(\d{2})$/);
+  if (time) return `${Number(time[1])}:${time[2]}`;
+  return s.toUpperCase();
 }
 export function isFillAnswerCorrect(studentAns: string, correctAns: string): boolean {
   const a = normalizeFillAnswer(studentAns), b = normalizeFillAnswer(correctAns);
@@ -197,14 +221,15 @@ export function analyzeXuezhuCup(exam: string, subjectName: string, answers: str
   const nc = nonChoiceCfg || isLegacyMathNonChoice ? nonChoiceScore : null;
 
   const isFillMode = quizData.inputMode === "fill";
-  const studentAnswers = isFillMode ? "" : answers.map(a => (a || "").trim().toUpperCase()).join("");
 
   let totalScore = 0, correctCount = 0;
   const skillScores: Record<string, number> = {}, skillMaxScores: Record<string, number> = {};
   quizData.skills.forEach(s => { skillScores[s] = 0; skillMaxScores[s] = 0; });
   quizData.questions.forEach((q, i) => {
     const perSkill = q.weight / q.skill.length;
-    const isCorrect = isFillMode ? isFillAnswerCorrect((answers[i] || "").trim(), q.correct) : studentAnswers[i] === q.correct;
+    // 逐題比對（讀卡匯入可能有空白題，不能用串接字串比，否則後面的題號會錯位）
+    const ans = (answers[i] || "").trim();
+    const isCorrect = isFillMode ? isFillAnswerCorrect(ans, q.correct) : ans.toUpperCase() === q.correct;
     if (isCorrect) {
       totalScore += q.weight;
       correctCount += 1;
