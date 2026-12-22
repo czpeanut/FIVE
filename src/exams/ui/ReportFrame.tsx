@@ -13,7 +13,7 @@ function infoFontSize(value: string, cells: number): number {
 // A4 成績單頁框（794×1123，固定一頁、overflow hidden；排版與 FIVE 的 PrintPage 標頭一致）
 // 需要精確置中的小元件（校徽、印章）一律用 SVG，避免 html2canvas 垂直偏移。
 export function ReportFrame({ school, kicker, title, info, children, footer, setRef }: {
-  school: { zh: string; char: string };
+  school: { zh: string; char: string; logo?: string };
   kicker: string;
   title: string;
   info: { label: string; value: string }[];
@@ -26,10 +26,16 @@ export function ReportFrame({ school, kicker, title, info, children, footer, set
       <div style={{ padding: "40px 48px 0" }}>
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 6 }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
-            <svg width="46" height="46" style={{ flexShrink: 0 }}>
-              <rect x="0.75" y="0.75" width="44.5" height="44.5" fill="none" stroke={C.accent} strokeWidth="1.5" />
-              <text x="23" y="24" fontFamily={SERIF} fontSize="22" fontWeight="900" fill={C.accent} textAnchor="middle" dominantBaseline="central">{school.char}</text>
-            </svg>
+            {school.logo ? (
+              // 補習班 Logo（高度與原本 46px 印章相同，版面不變）
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={school.logo} alt={school.zh} style={{ height: 46, width: "auto", maxWidth: 90, objectFit: "contain", flexShrink: 0, display: "block" }} />
+            ) : (
+              <svg width="46" height="46" style={{ flexShrink: 0 }}>
+                <rect x="0.75" y="0.75" width="44.5" height="44.5" fill="none" stroke={C.accent} strokeWidth="1.5" />
+                <text x="23" y="24" fontFamily={SERIF} fontSize="22" fontWeight="900" fill={C.accent} textAnchor="middle" dominantBaseline="central">{school.char}</text>
+              </svg>
+            )}
             <div>
               <div style={{ fontSize: 10, letterSpacing: ".06em", color: C.muted, fontFamily: "monospace", marginBottom: 4 }}>{school.zh}　{kicker}</div>
               <div style={{ fontWeight: 700, fontSize: 24, color: C.ink, letterSpacing: ".04em" }}>{title}</div>

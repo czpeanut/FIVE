@@ -97,7 +97,7 @@ export function XuezhuCupPage({ exam, subject, student, info, answer, school, se
         <header className="report-header">
           <div className="brand-lockup">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/xuezhu-cup/logo-xuezh.png" className="brand-logo-img" alt="學築文理" />
+            <img src={school.logo ?? "/xuezhu-cup/logo-xuezh.png"} className="brand-logo-img" alt={school.zh} />
             <div className="brand-divider" />
             <div className="logo">ACADEMIC<br />ANALYSIS REPORT</div>
           </div>

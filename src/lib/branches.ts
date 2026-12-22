@@ -2,15 +2,16 @@ export interface SchoolInfo {
   zh: string;   // 學城文理
   en: string;   // XUECHENG ACADEMY
   char: string; // 學 (stamp character)
+  logo?: string; // 成績單左上角 Logo（public/logos，白底已去背；粹學改為深色字樣以便放在白底）
 }
 
 export const SCHOOL_MAP: Record<string, SchoolInfo> = {
-  "逸學文理": { zh: "逸學文理", en: "YIXUE ACADEMY",   char: "逸" },
-  "粹學文理": { zh: "粹學文理", en: "CUIXUE ACADEMY",  char: "粹" },
-  "達睿文理": { zh: "達睿文理", en: "DARUI ACADEMY",   char: "達" },
-  "達學文理": { zh: "達學文理", en: "DAXUE ACADEMY",   char: "達" },
-  "學城文理": { zh: "學城文理", en: "XUECHENG ACADEMY",char: "學" },
-  "學築文理": { zh: "學築文理", en: "XUEZHU ACADEMY",  char: "築" },
+  "逸學文理": { zh: "逸學文理", en: "YIXUE ACADEMY",   char: "逸", logo: "/logos/yixue.png" },
+  "粹學文理": { zh: "粹學文理", en: "CUIXUE ACADEMY",  char: "粹", logo: "/logos/cuixue.png" },
+  "達睿文理": { zh: "達睿文理", en: "DARUI ACADEMY",   char: "達", logo: "/logos/darui.png" },
+  "達學文理": { zh: "達學文理", en: "DAXUE ACADEMY",   char: "達", logo: "/logos/daxue.png" },
+  "學城文理": { zh: "學城文理", en: "XUECHENG ACADEMY",char: "學", logo: "/logos/xuecheng.png" },
+  "學築文理": { zh: "學築文理", en: "XUEZHU ACADEMY",  char: "築", logo: "/logos/xuezhu.png" },
 };
 
 export function getSchoolInfo(branch: string): SchoolInfo {

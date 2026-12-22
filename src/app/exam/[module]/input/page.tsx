@@ -138,6 +138,9 @@ function InputForm({ spec, branch }: { spec: ModuleSpec; branch: string }) {
   async function handleSave(): Promise<boolean> {
     const err = validateAnswers(input!, answers, extra);
     if (err) { setSaveError(err); setSaved(false); return false; }
+    // 允許空白的系統（學築盃）：有空白題時先確認，避免漏填
+    const blanks = input!.kind === "bool" ? 0 : letters.filter(v => !v.trim()).length;
+    if (input!.allowBlank && blanks > 0 && !confirm(`還有 ${blanks} 題空白，空白題會算答錯。確定要儲存嗎？`)) return false;
     setSaving(true); setSaveError(null);
     try {
       await saveAnswers(spec.id, exam, branch, student, subject, answers, extra);

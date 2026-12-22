@@ -8,6 +8,7 @@ import { IndicatorDB, SUBJECTS, WEEKS, WEEK_ZH, Subject } from "@/lib/types";
 import { getStudentAnswers, StudentAnswers, emptyStudentAnswers } from "@/lib/store";
 import { calcAggregateScores } from "@/lib/scoring";
 import { getSchoolInfo } from "@/lib/branches";
+import { waitImages } from "@/lib/waitImages";
 import RadarChart from "@/components/RadarChart";
 import { PrintPage } from "@/components/PrintPage";
 
@@ -127,6 +128,7 @@ function ViewReport() {
       for (let i = 0; i < SUBJECTS.length; i++) {
         const el = printRefs.current[i];
         if (!el) continue;
+        await waitImages(el);
         const canvas = await html2canvas(el, {
           scale: 2, useCORS: true, backgroundColor: "#f2ecdd", logging: false,
         });
