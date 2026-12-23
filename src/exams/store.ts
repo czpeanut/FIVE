@@ -28,6 +28,15 @@ export async function saveStudent(module: string, exam: string, branch: string, 
   if (!res.ok) throw new Error(await readError(res, "學生資料儲存失敗"));
 }
 
+export async function renameStudent(module: string, exam: string, branch: string, student: string, newName: string): Promise<void> {
+  const res = await fetch("/api/exam/students", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ module, exam, branch, student, newName }),
+  });
+  if (!res.ok) throw new Error(await readError(res, "修改姓名失敗"));
+}
+
 export async function removeStudent(module: string, exam: string, branch: string, student: string): Promise<void> {
   const res = await fetch("/api/exam/students", {
     method: "DELETE",

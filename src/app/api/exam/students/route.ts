@@ -72,3 +72,34 @@ export async function DELETE(req: NextRequest) {
   await logActivity({ branch, student, action: "exam_remove_student", ok: true, detail: { module: mod, exam }, userAgent });
   return NextResponse.json({ ok: true });
 }
+
+// 修改學生姓名：名冊與該生所有科目的作答一起改名（不改動其他資料）
+export async function PATCH(req: NextRequest) {
+  const { module: mod, exam, branch, student, newName } = await req.json();
+  const userAgent = req.headers.get("user-agent");
+  const to = typeof newName === "string" ? newName.trim() : "";
+  const bad = checkScope(mod, exam, branch)
+    ?? (typeof student === "string" && student ? null : "missing student")
+    ?? (to ? null : "missing newName");
+  if (bad) return NextResponse.json({ error: bad }, { status: 400 });
+  if (to === student) return NextResponse.json({ ok: true });
+
+  const scope = (q: any) => q.eq("module", mod).eq("exam", exam).eq("branch", branch); // eslint-disable-line @typescript-eslint/no-explicit-any
+  const { data: clash, error: e0 } = await scope(supabaseAdmin.from("exam_students").select("student")).eq("student", to);
+  if (e0) return NextResponse.json({ error: e0.message }, { status: 500 });
+  if (clash && clash.length) return NextResponse.json({ error: `名冊中已有「${to}」` }, { status: 409 });
+
+  const { error: e1 } = await scope(supabaseAdmin.from("exam_answers").update({ student: to })).eq("student", student);
+  if (e1) {
+    await logActivity({ branch, student, action: "exam_rename_student", ok: false, detail: { module: mod, exam, to, error: e1.message }, userAgent });
+    return NextResponse.json({ error: e1.message }, { status: 500 });
+  }
+  const { error: e2 } = await scope(supabaseAdmin.from("exam_students").update({ student: to, updated_at: new Date().toISOString() })).eq("student", student);
+  if (e2) {
+    await scope(supabaseAdmin.from("exam_answers").update({ student })).eq("student", to); // 還原作答
+    await logActivity({ branch, student, action: "exam_rename_student", ok: false, detail: { module: mod, exam, to, error: e2.message }, userAgent });
+    return NextResponse.json({ error: e2.message }, { status: 500 });
+  }
+  await logActivity({ branch, student, action: "exam_rename_student", ok: true, detail: { module: mod, exam, to }, userAgent });
+  return NextResponse.json({ ok: true });
+}

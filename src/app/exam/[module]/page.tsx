@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { getSchoolInfo } from "@/lib/branches";
 import { getModule, ModuleSpec, StudentInfo } from "@/exams/spec";
-import { getStudents, getAnswers, saveStudent, removeStudent, StudentRow, AnswerMap } from "@/exams/store";
+import { getStudents, getAnswers, saveStudent, removeStudent, renameStudent, StudentRow, AnswerMap } from "@/exams/store";
 import { buildReportPages } from "@/exams/reports";
 import { capturePages } from "@/exams/ui/pdf";
 import { BranchGate } from "@/exams/ui/BranchGate";
@@ -15,8 +15,8 @@ import { C, SERIF } from "@/exams/ui/theme";
 const examKey = (module: string) => `examSelected_v1_${module}`;
 const today = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD
 
-function StudentForm({ spec, initialName, initialInfo, lockName, onSubmit, onCancel }: {
-  spec: ModuleSpec; initialName: string; initialInfo: StudentInfo; lockName: boolean;
+function StudentForm({ spec, initialName, initialInfo, editing, onSubmit, onCancel }: {
+  spec: ModuleSpec; initialName: string; initialInfo: StudentInfo; editing: boolean;
   onSubmit: (name: string, info: StudentInfo) => Promise<void>; onCancel: () => void;
 }) {
   const [name, setName] = useState(initialName);
@@ -41,7 +41,7 @@ function StudentForm({ spec, initialName, initialInfo, lockName, onSubmit, onCan
     <div style={{ padding: "14px 44px", background: C.paperLight, borderBottom: `1px solid ${C.rule}`, display: "flex", alignItems: "flex-end", gap: 18, flexWrap: "wrap" }}>
       <label>
         <div className="mono" style={{ fontSize: 9, letterSpacing: ".2em", color: C.muted, marginBottom: 4 }}>學生姓名</div>
-        <input value={name} disabled={lockName} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === "Enter" && submit()} autoFocus={!lockName} placeholder="輸入姓名…" style={{ ...input, opacity: lockName ? 0.6 : 1 }} />
+        <input value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === "Enter" && submit()} autoFocus placeholder="輸入姓名…" style={input} />
       </label>
       {spec.studentFields.map(f => (
         <label key={f.key}>
@@ -51,7 +51,7 @@ function StudentForm({ spec, initialName, initialInfo, lockName, onSubmit, onCan
         </label>
       ))}
       <button onClick={submit} disabled={busy} className="serif" style={{ padding: "5px 16px", background: C.ink, color: C.paper, border: "none", fontSize: 13, fontWeight: 600, cursor: busy ? "wait" : "pointer", opacity: busy ? 0.6 : 1 }}>
-        {busy ? "儲存中…" : lockName ? "儲存" : "確認新增"}
+        {busy ? "儲存中…" : editing ? "儲存" : "確認新增"}
       </button>
       <button onClick={onCancel} style={{ background: "transparent", border: "none", color: C.muted, fontSize: 13, cursor: "pointer" }}>取消</button>
       {err && <span className="mono" style={{ fontSize: 10, color: C.accent }}>⚠ {err}</span>}
@@ -101,7 +101,10 @@ function Roster({ spec, branch, onChangeBranch }: { spec: ModuleSpec; branch: st
   const q = (extra: Record<string, string>) => new URLSearchParams({ exam, ...extra }).toString();
 
   async function handleSubmit(name: string, info: StudentInfo) {
-    if (!form?.edit && students.some(s => s.student === name)) throw new Error("此學生已在名冊中");
+    const renaming = !!form?.edit && name !== form.name;
+    if ((!form?.edit || renaming) && students.some(s => s.student === name)) throw new Error("此學生已在名冊中");
+    // 編輯時改了姓名：名冊與各科作答一起改名，再存其他資料
+    if (renaming) await renameStudent(spec.id, exam!, branch, form!.name, name);
     await saveStudent(spec.id, exam!, branch, name, info);
     setForm(null);
     await loadData(exam!);
@@ -200,7 +203,7 @@ function Roster({ spec, branch, onChangeBranch }: { spec: ModuleSpec; branch: st
       {spec.uploads && <UploadPanel spec={spec} exam={exam} branch={branch} answers={answers} rosterNames={students.map(s => s.student)} onImported={() => loadData(exam!)} />}
 
       {form && (
-        <StudentForm key={form.name || "new"} spec={spec} initialName={form.name} initialInfo={form.info} lockName={form.edit}
+        <StudentForm key={form.name || "new"} spec={spec} initialName={form.name} initialInfo={form.info} editing={form.edit}
           onSubmit={handleSubmit} onCancel={() => setForm(null)} />
       )}
 
